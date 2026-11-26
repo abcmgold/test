@@ -27,7 +27,7 @@
 
 ## Requirement Consistency
 
-- [ ] CHK012 - Actor Admin nhất quán với Business Rule "hệ thống chỉ có 2 vai trò"? [Conflict → R-01]
+- [x] CHK012 - Actor Admin nhất quán với Business Rule "hệ thống chỉ có 2 vai trò"? [Conflict → R-01: giữ 2 vai trò, Admin để phiên bản sau]
 - [ ] CHK013 - Tái sử dụng "Đổi lịch" và "Thông báo lịch khám" nhất quán với danh sách API/Database hiện có? [Conflict → R-02, R-03]
 - [x] CHK014 - Loại ứng viên trùng giờ nhất quán với Business Rule "Một bệnh nhân không được đặt hai lịch trùng giờ"? [Consistency, Spec §FR-005]
 - [x] CHK015 - Lịch tạo từ đề xuất nhất quán với Business Rule đặt lịch (booked) và xác nhận (chỉ nhân viên)? [Consistency, Spec §FR-010]
@@ -50,9 +50,9 @@
 
 - [x] CHK024 - Patient chỉ thấy dữ liệu của mình, không thấy mức ưu tiên? [Coverage, Spec §FR-017]
 - [ ] CHK025 - Có yêu cầu bảo đảm công bằng cho bệnh nhân mức ưu tiên thấp? [Gap → R-06]
-- [x] CHK026 - Chỉ Admin cấu hình tham số? [Completeness, Spec §FR-018]
+- [x] CHK026 - Cách thay đổi tham số (X phút, thời gian tối thiểu) được nêu rõ? [Completeness, Spec §FR-018]
 
 ## Notes
 
-- 18/26 mục đạt; 8 mục mở (CHK005, 006, 009, 012, 013, 019, 023, 025 → xem RequirementReview).
+- 19/26 mục đạt; 7 mục mở (CHK005, 006, 009, 013, 019, 023, 025 → xem RequirementReview).
 - `/speckit-implement` dừng nếu checklist còn `[ ]` → xử lý ở Day 3.

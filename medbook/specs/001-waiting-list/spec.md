@@ -28,17 +28,28 @@ Rules, Use case, Database & API), Business Problem, Business Goal, Activity 1.
 - Q: Nhiều bệnh nhân cùng mức ưu tiên thì ưu tiên theo tiêu chí nào? → A: Ưu tiên theo mức độ khẩn cấp, sau đó theo thời gian đăng ký vào danh sách chờ; cuối cùng theo mã mục chờ để kết quả luôn xác định.
 - Q: Mức ưu tiên y tế có mấy mức, ai gán? → A: 3 mức Khẩn cấp > Cao > Thường; Medical Staff gán khi đưa bệnh nhân vào danh sách chờ.
 - Q: "Phù hợp chuyên khoa/bác sĩ" là gì? → A: Khung giờ thuộc bác sĩ cùng chuyên khoa bệnh nhân cần khám; nếu bệnh nhân chỉ định bác sĩ thì khung giờ phải của đúng bác sĩ đó.
-- Q: X phút là bao nhiêu, ai thay đổi? → A: Mặc định 15 phút; Admin cấu hình được.
-- Q: Quyền và trách nhiệm của các actor? → A: Patient nhận và phản hồi đề xuất của mình. Medical Staff đưa bệnh nhân vào/gỡ khỏi danh sách chờ, gán mức ưu tiên, theo dõi điều phối. Admin cấu hình tham số của danh sách chờ (thời gian phản hồi, thời gian tối thiểu trước giờ khám).
+- Q: X phút là bao nhiêu, ai thay đổi? → A: Mặc định 15 phút; là tham số cấu hình hệ thống, phiên bản này không có giao diện chỉnh sửa.
+- Q: Hạn phản hồi tính từ lúc hệ thống tạo đề xuất hay lúc bệnh nhân xem? → A: Từ lúc hệ thống tạo đề xuất.
+- Q: Có bổ sung vai trò Admin vào hệ thống không? → A: Chưa bổ sung trong phiên bản này; giữ 2 vai trò patient, staff. Các chức năng Admin (cấu hình tham số, danh mục mức ưu tiên, tỷ lệ lấp khung giờ) để phiên bản sau.
+- Q: Khung giờ mới do nhân viên thêm có kích hoạt đề xuất không? → A: Có.
+- Q: Quyền và trách nhiệm của các actor? → A: Patient nhận và phản hồi đề xuất của mình. Medical Staff đưa bệnh nhân vào/gỡ khỏi danh sách chờ, gán mức ưu tiên, theo dõi điều phối. Admin chưa có chức năng trong phiên bản này.
 - Q: Khi nào một khung giờ được coi là "trở nên khả dụng"? → A: Khi một khung giờ chuyển sang "available" do: bệnh nhân hoặc nhân viên hủy lịch; nhân viên đổi lịch làm khung giờ cũ trống; nhân viên điều chỉnh lịch làm việc của bác sĩ (mở lại hoặc thêm khung giờ mới theo kế hoạch khám).
 - Q: Ứng viên có lịch trùng giờ thì sao? → A: Theo Business Rule "Một bệnh nhân không được đặt hai lịch trùng giờ": bỏ qua ứng viên đó, xét người kế tiếp; kiểm tra lại khi bệnh nhân chấp nhận.
 - Q: Bệnh nhân từ chối hoặc không phản hồi? → A: Chuyển người kế tiếp. Bệnh nhân vẫn ở danh sách chờ cho khung giờ khác nhưng không được đề xuất lại đúng khung giờ đó.
 - Q: Trong lúc chờ phản hồi, người khác có đặt được khung giờ đó không? → A: Không. Khung giờ được giữ cho đề xuất, không hiện là "available" cho đến khi đề xuất kết thúc.
 - Q: Nhiều khung giờ cùng khả dụng? → A: Mỗi khung giờ xử lý độc lập theo thứ tự trở nên khả dụng; một bệnh nhân không giữ hai đề xuất trùng giờ cùng lúc.
-- Q: Khung giờ sắp bắt đầu? → A: Không gửi đề xuất nếu khung giờ bắt đầu sau ít hơn 30 phút (Admin cấu hình được); khung giờ giữ "available".
+- Q: Khung giờ sắp bắt đầu? → A: Không gửi đề xuất nếu khung giờ bắt đầu sau ít hơn 30 phút (tham số cấu hình hệ thống); khung giờ giữ "available".
 - Q: Không còn ứng viên? → A: Khung giờ giữ "available" như bình thường; Medical Staff được thông báo.
 - Q: Thông báo cho các bên qua kênh nào? → A: Qua chức năng Thông báo lịch khám hiện có của MedBook, trong ứng dụng. Patient: đề xuất mới, kết quả. Medical Staff: khung giờ được lấp hoặc không ai nhận. Lịch hẹn tạo từ đề xuất, khi được xác nhận, thông báo cho bác sĩ như Business Rule hiện có. Không bổ sung SMS/email trong phiên bản này.
 - Q: Quyền riêng tư? → A: Patient chỉ thấy đề xuất và mục chờ của chính mình; không thấy mức ưu tiên y tế hay thông tin bệnh nhân khác.
+
+### Session 2026-11-26
+
+> Đính chính sau khi đối chiếu code hệ thống hiện tại (Activity 2).
+
+- Q: Hệ thống có sẵn chức năng thông báo để tái sử dụng không? → A: Không. Thông báo trong ứng dụng là chức năng xây mới. Thông báo cho bác sĩ khi lịch được xác nhận (BR-04) [CẦN XÁC NHẬN] — ngoài phạm vi phiên bản này vì bác sĩ không có tài khoản.
+- Q: Hệ thống có API đổi lịch để làm điểm kích hoạt không? → A: Không. Điểm kích hoạt trong phiên bản này: hủy lịch, nhân viên mở lại khung giờ đã chặn, nhân viên thêm khung giờ mới. Đổi lịch [CẦN XÁC NHẬN].
+- Q: Một mục chờ có được giữ nhiều đề xuất đang chờ cùng lúc không? → A: Không. Mỗi mục chờ tối đa một đề xuất đang chờ (WL-BR-16).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -76,7 +87,7 @@ trong danh sách chờ và gửi đề xuất, để tôi không phải rà soá
 2. **Given** An và Chi cùng mức "Cao", An đăng ký trước, **When** một khung giờ phù hợp trở nên khả dụng, **Then** đề xuất gửi cho An.
 3. **Given** Bình đã có lịch trùng giờ với S1, **When** S1 trống, **Then** Bình bị bỏ qua, đề xuất gửi người kế tiếp.
 4. **Given** mục chờ của Dũng chỉ định BS Lan, **When** S1 (BS Hùng) trống, **Then** Dũng không được xét.
-5. **Given** Medical Staff đổi lịch của Linh từ S1 sang khung giờ khác, **When** S1 trở về "available", **Then** hệ thống xác định ứng viên cho S1 như khi hủy lịch.
+5. **Given** S1 đang bị Medical Staff chặn do bác sĩ thay đổi lịch làm việc, **When** Medical Staff mở lại S1, **Then** hệ thống xác định ứng viên cho S1 như khi hủy lịch.
 6. **Given** S1 bắt đầu sau 20 phút, **When** S1 trống, **Then** không gửi đề xuất; S1 giữ "available".
 7. **Given** không có ứng viên phù hợp, **When** S1 trống, **Then** không gửi đề xuất; S1 giữ "available"; Medical Staff được thông báo.
 
@@ -151,20 +162,12 @@ sinh lịch trùng giờ, hoặc có thao tác đồng thời, để một khung
 
 ---
 
-### User Story 7 - Admin cấu hình tham số danh sách chờ (Priority: P2)
+### User Story 7 - Admin cấu hình tham số danh sách chờ (Priority: P3 — Won't trong phiên bản này)
 
 Là Admin, tôi muốn cấu hình thời gian phản hồi (X phút) và thời gian tối thiểu trước giờ khám, để
 điều chỉnh cơ chế đề xuất theo thực tế vận hành của bệnh viện.
 
-**Why this priority**: Cần cho vận hành; MVP chạy được với giá trị mặc định.
-
-**Independent Test**: Admin đổi X từ 15 thành 10 phút; đề xuất tạo sau đó có hạn 10 phút.
-
-**Acceptance Scenarios**:
-
-1. **Given** X = 15 phút, **When** Admin đổi thành 10 phút, **Then** đề xuất tạo sau thời điểm đổi có hạn 10 phút; đề xuất đã tạo giữ nguyên hạn cũ.
-2. **Given** Admin nhập giá trị không hợp lệ (0, âm, không phải số), **When** lưu, **Then** bị từ chối, giữ giá trị cũ.
-3. **Given** Medical Staff hoặc Patient, **When** cố đổi cấu hình, **Then** bị từ chối vì không đủ quyền.
+**Why this priority**: Phiên bản này chưa bổ sung vai trò Admin; tham số dùng giá trị mặc định cấu hình hệ thống (FR-018).
 
 ---
 
@@ -197,30 +200,32 @@ phải gọi điện hỏi.
 
 - **FR-001**: Medical Staff MUST đưa được bệnh nhân vào danh sách chờ với chuyên khoa (bắt buộc), bác sĩ chỉ định (tùy chọn, cùng chuyên khoa), mức ưu tiên y tế; hệ thống ghi thời điểm đăng ký. Một bệnh nhân MUST NOT có hai mục "Đang chờ" cùng chuyên khoa.
 - **FR-002**: Medical Staff MUST gỡ được bệnh nhân khỏi danh sách chờ; nếu đang có đề xuất chờ thì đề xuất bị hủy và chuyển người kế tiếp.
-- **FR-003**: Hệ thống MUST xác định ứng viên khi một khung giờ chuyển sang "available" do hủy lịch, đổi lịch, hoặc điều chỉnh lịch làm việc của bác sĩ.
+- **FR-003**: Hệ thống MUST xác định ứng viên khi một khung giờ chuyển sang "available" do: hủy lịch (bệnh nhân hoặc nhân viên), nhân viên mở lại khung giờ đã chặn, hoặc nhân viên thêm khung giờ mới. Kích hoạt bởi đổi lịch [CẦN XÁC NHẬN] — hệ thống chưa có chức năng đổi lịch.
 - **FR-004**: Ứng viên MUST là mục "Đang chờ" phù hợp chuyên khoa; nếu chỉ định bác sĩ thì đúng bác sĩ của khung giờ.
 - **FR-005**: Hệ thống MUST loại ứng viên có lịch trùng giờ, đang giữ đề xuất trùng giờ, hoặc đã từ chối/hết hạn đề xuất cho chính khung giờ đó.
 - **FR-006**: Hệ thống MUST chọn đúng một ứng viên theo: mức ưu tiên y tế giảm dần → thời gian đăng ký tăng dần → mã mục chờ.
 - **FR-007**: Hệ thống MUST NOT gửi đề xuất cho khung giờ bắt đầu sau ít hơn thời gian tối thiểu (mặc định 30 phút).
 - **FR-008**: Mỗi khung giờ MUST có tối đa một đề xuất đang chờ; trong thời gian đó khung giờ MUST NOT đặt được bởi người khác.
-- **FR-009**: Đề xuất MUST có hạn phản hồi = lúc gửi + X phút (mặc định 15).
+- **FR-008a**: Mỗi mục chờ MUST có tối đa một đề xuất đang chờ tại một thời điểm; mục chờ đang có đề xuất đang chờ không được xét cho khung giờ khác. *(WL-BR-16)*
+- **FR-009**: Đề xuất MUST có hạn phản hồi = thời điểm hệ thống tạo đề xuất + X phút (mặc định 15).
 - **FR-010**: Patient MUST chấp nhận được đề xuất còn hạn của mình; chấp nhận tạo lịch hẹn "booked", khung giờ "booked", cập nhật đề xuất và mục chờ — tất cả hoặc không gì cả. Lịch này đi tiếp luồng xác nhận hiện có của Medical Staff.
 - **FR-011**: Patient MUST từ chối được đề xuất của mình; hệ thống chuyển người kế tiếp.
 - **FR-012**: Đề xuất quá hạn MUST tự chuyển "Đã hết hạn" trong ≤ 60 giây và chuyển người kế tiếp; chấp nhận đề xuất hết hạn MUST bị từ chối.
 - **FR-013**: Khi khung giờ đang đề xuất không còn khả dụng (đánh dấu bận, điều chỉnh), đề xuất MUST bị hủy và Patient được thông báo.
 - **FR-014**: Hết ứng viên → khung giờ MUST trở về "available"; Medical Staff MUST được thông báo.
 - **FR-015**: Mỗi khung giờ MUST NOT có quá một lịch hẹn đang hoạt động kể cả khi có thao tác đồng thời.
-- **FR-016**: Hệ thống MUST thông báo qua chức năng Thông báo lịch khám hiện có: Patient (đề xuất mới, kết quả, hủy), Medical Staff (khung giờ được lấp / không ai nhận); lịch xác nhận thông báo cho bác sĩ theo Business Rule hiện có.
+- **FR-016**: Hệ thống MUST ghi thông báo trong ứng dụng (chức năng xây mới): Patient (đề xuất mới, kết quả, đề xuất bị hủy), Medical Staff (khung giờ được lấp / không ai nhận). Thông báo cho bác sĩ khi lịch được xác nhận (BR-04) [CẦN XÁC NHẬN] — ngoài phạm vi phiên bản này.
 - **FR-017**: Patient MUST chỉ xem/phản hồi đề xuất và mục chờ của mình; MUST NOT thấy mức ưu tiên y tế hay thông tin bệnh nhân khác.
-- **FR-018**: Admin MUST cấu hình được X phút và thời gian tối thiểu trước giờ khám; chỉ Admin có quyền này.
-- **FR-019**: Các chức năng và API hiện có của MedBook MUST giữ nguyên hành vi.
+- **FR-018**: Thời gian phản hồi (X) và thời gian tối thiểu trước giờ khám MUST là tham số cấu hình hệ thống, không viết cứng trong mã; phiên bản này không có giao diện chỉnh sửa.
+- **FR-019**: Các chức năng và API hiện có của MedBook MUST giữ nguyên request, response và mã lỗi, trừ hai ngoại lệ có chủ đích (plan.md — Complexity Tracking): `GET /api/slots` có thể trả thêm giá trị trạng thái `held`; `PUT /api/slots/:id` trả 409 khi mở lại khung giờ đang giữ cho đề xuất.
 
 ### Key Entities
 
 - **Mục chờ (Waitlist Entry)**: bệnh nhân, chuyên khoa, bác sĩ chỉ định (tùy chọn), mức ưu tiên y tế, thời điểm đăng ký, người thêm, trạng thái (Đang chờ → Đã xếp lịch | Đã gỡ).
 - **Đề xuất (Appointment Offer)**: mục chờ, khung giờ, thời điểm gửi, hạn phản hồi, trạng thái (Đang chờ → Đã chấp nhận | Đã từ chối | Đã hết hạn | Đã hủy), lịch hẹn tạo ra.
-- **Cấu hình danh sách chờ**: thời gian phản hồi X, thời gian tối thiểu trước giờ khám; do Admin quản lý.
-- **Khung giờ, Lịch hẹn, Thông báo**: thực thể hiện có, được tái sử dụng.
+- **Cấu hình danh sách chờ**: thời gian phản hồi X, thời gian tối thiểu trước giờ khám; tham số cấu hình hệ thống.
+- **Khung giờ, Lịch hẹn**: thực thể hiện có, được tái sử dụng (khung giờ thêm trạng thái `held`).
+- **Thông báo (Notification)**: thực thể mới — người nhận, loại, nội dung, đề xuất liên quan.
 
 ## Success Criteria *(mandatory)*
 
@@ -235,8 +240,8 @@ phải gọi điện hỏi.
 
 ## Assumptions
 
-- **A-1**: Admin là actor theo WB-2 nhưng Business Rule hiện có ghi "hệ thống chỉ có 2 vai trò" — giả định sẽ bổ sung vai trò Admin (cần xác nhận, R-01).
-- **A-2**: "Đổi lịch" và "Thông báo lịch khám" là chức năng hiện có theo WB-2 và được tái sử dụng (cần xác nhận cách tái sử dụng vì danh sách API chưa thể hiện, R-02, R-03).
+- **A-1**: Chưa bổ sung vai trò Admin trong phiên bản này; giữ Business Rule "hệ thống chỉ có 2 vai trò". Chức năng Admin để phiên bản sau.
+- **A-2**: Hệ thống hiện chưa có chức năng đổi lịch và thông báo dù WB-2 mô tả là có (R-02, R-03). Thông báo trong ứng dụng được xây mới; đổi lịch [CẦN XÁC NHẬN].
 - **A-3**: Chỉ Medical Staff đưa bệnh nhân vào danh sách chờ; Patient tự đăng ký ngoài phạm vi phiên bản này.
 - **A-4**: Đề xuất dời lịch sớm hơn cho bệnh nhân đã có lịch ngoài phạm vi phiên bản này (Business Rule "Bệnh nhân chỉ có thể huỷ lịch", R-04).
 - **A-5**: Ngoài phạm vi: SMS/email, báo cáo thống kê, nâng ưu tiên theo thời gian chờ.
