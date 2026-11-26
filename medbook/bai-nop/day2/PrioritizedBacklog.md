@@ -11,8 +11,8 @@
 | US-09 | Medical Staff xem danh sách chờ theo thứ tự xét và trạng thái đề xuất | Must | Medical Staff chịu trách nhiệm về thứ tự ưu tiên y tế, cần giám sát và giải thích được kết quả đề xuất | AI đề xuất Should; nhóm quyết định Must |
 | US-10 | Medical Staff gỡ bệnh nhân khỏi danh sách chờ hoặc cập nhật mức ưu tiên | Should | Tránh đề xuất cho bệnh nhân không còn nhu cầu; có thể xử lý thủ công tạm thời | — |
 | US-11 | Medical Staff được thông báo khi khung giờ được lấp hoặc không ai nhận | Should | Hỗ trợ xử lý ngoại lệ; có thể theo dõi qua US-09 | — |
-| US-12 | Admin cấu hình thời gian phản hồi và thời gian tối thiểu trước giờ khám | Should | Phiên bản đầu chạy được với giá trị mặc định | Phụ thuộc quyết định bổ sung vai trò Admin |
 | US-03 | Patient xem trạng thái trong danh sách chờ và các đề xuất đã nhận | Could | Tăng trải nghiệm, không ảnh hưởng luồng chính | — |
-| US-13 | Admin quản lý danh mục mức ưu tiên y tế | Could | Cần tiêu chí y tế cho từng mức trước khi triển khai | Phụ thuộc Q15 |
-| US-14 | Admin xem tỷ lệ khung giờ trống được lấp | Could | Phục vụ đánh giá hiệu quả, không thuộc luồng chính | Phụ thuộc Q17 |
+| US-12 | Admin cấu hình thời gian phản hồi và thời gian tối thiểu trước giờ khám | Won't | Phiên bản này chưa bổ sung vai trò Admin; tham số dùng giá trị mặc định cấu hình hệ thống | Q18 |
+| US-13 | Admin quản lý danh mục mức ưu tiên y tế | Won't | Chưa bổ sung vai trò Admin; cần tiêu chí y tế cho từng mức | Q15, Q18 |
+| US-14 | Admin xem tỷ lệ khung giờ trống được lấp | Won't | Chưa bổ sung vai trò Admin; không thuộc luồng chính | Q17, Q18 |
 | US-04 | Patient đã có lịch được đề xuất khung giờ sớm hơn | Won't | Mâu thuẫn Business Rule "Bệnh nhân chỉ có thể huỷ lịch" | Xem lại khi có quyết định Q19 |

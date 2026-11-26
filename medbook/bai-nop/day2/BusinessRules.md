@@ -26,12 +26,14 @@
 | WL-BR-03 | Bệnh nhân phù hợp: đang chờ, đúng chuyên khoa, đúng bác sĩ nếu có chỉ định |
 | WL-BR-04 | Bỏ qua bệnh nhân có lịch trùng giờ, đang giữ đề xuất trùng giờ, hoặc đã từ chối / hết hạn đề xuất cho chính khung giờ đó |
 | WL-BR-05 | Thứ tự chọn: mức độ khẩn cấp → thời gian đăng ký → mã mục chờ |
-| WL-BR-06 | Hạn phản hồi X phút (mặc định 15 phút, Admin cấu hình); đề xuất quá hạn tự hết hạn trong ≤ 60 giây |
+| WL-BR-06 | Hạn phản hồi X phút tính từ lúc hệ thống tạo đề xuất (mặc định 15 phút, tham số cấu hình hệ thống); đề xuất quá hạn tự hết hạn trong ≤ 60 giây |
 | WL-BR-07 | Mỗi khung giờ tối đa một đề xuất đang chờ; trong thời gian đó khung giờ được giữ, không đặt trực tiếp được |
 | WL-BR-08 | Bệnh nhân chấp nhận → lịch hẹn "booked", khung giờ "booked"; lịch chờ nhân viên xác nhận |
 | WL-BR-09 | Từ chối hoặc hết hạn → chuyển bệnh nhân kế tiếp; bệnh nhân vẫn ở danh sách chờ |
-| WL-BR-10 | Không gửi đề xuất nếu khung giờ bắt đầu sau < 30 phút (Admin cấu hình); hết bệnh nhân phù hợp → khung giờ giữ "available", thông báo Medical Staff |
+| WL-BR-10 | Không gửi đề xuất nếu khung giờ bắt đầu sau < 30 phút (tham số cấu hình hệ thống); hết bệnh nhân phù hợp → khung giờ giữ "available", thông báo Medical Staff |
 | WL-BR-11 | Khung giờ đang đề xuất bị đánh dấu bận hoặc điều chỉnh → hủy đề xuất, thông báo bệnh nhân |
 | WL-BR-12 | Thông báo qua chức năng Thông báo lịch khám cho Patient và Medical Staff; lịch đã xác nhận thông báo cho bác sĩ |
 | WL-BR-13 | Patient chỉ xem và phản hồi đề xuất, mục chờ của mình; không thấy mức ưu tiên và thông tin bệnh nhân khác |
-| WL-BR-14 | Chỉ Admin cấu hình tham số danh sách chờ |
+| WL-BR-14 | Thời gian phản hồi và thời gian tối thiểu trước giờ khám là tham số cấu hình hệ thống; phiên bản này không có chức năng chỉnh sửa trên giao diện |
+| WL-BR-15 | Giữ BR-12: hệ thống có 2 vai trò bệnh nhân (patient) và nhân viên (staff); vai trò Admin chưa bổ sung trong phiên bản này |
+| WL-BR-16 | Mỗi mục chờ tối đa một đề xuất đang chờ tại một thời điểm; mục chờ đang có đề xuất đang chờ không được xét cho khung giờ khác |

@@ -37,7 +37,7 @@
 | ID | Câu hỏi | Category | Trả lời |
 | --- | --- | --- | --- |
 | Q1 | Nếu nhiều bệnh nhân cùng mức ưu tiên thì ưu tiên theo tiêu chí nào? | Business Rule | Ưu tiên theo mức độ khẩn cấp, sau đó theo thời gian đăng ký |
-| Q4 | Bệnh nhân có bao lâu (X phút) để phản hồi đề xuất? Ai thay đổi được giá trị này? | Business Rule | Mặc định 15 phút, Admin cấu hình |
+| Q4 | Bệnh nhân có bao lâu (X phút) để phản hồi đề xuất? Ai thay đổi được giá trị này? | Business Rule | Mặc định 15 phút, tính từ lúc hệ thống tạo đề xuất; giá trị cấu hình hệ thống |
 | Q9 | Bệnh nhân phù hợp đã có lịch trùng giờ thì sao? Khung giờ bị điều chỉnh trong lúc đang đề xuất thì sao? | Exception | Bỏ qua bệnh nhân trùng giờ. Khung giờ bị đánh dấu bận thì hủy đề xuất và thông báo cho bệnh nhân |
 
 **Open Questions còn lại**
@@ -45,7 +45,6 @@
 - Q15 — Tiêu chí y tế cho từng mức Khẩn cấp / Cao / Thường
 - Q16 — Có nâng mức ưu tiên theo thời gian chờ không?
 - Q17 — Số liệu hiện trạng và mục tiêu tỷ lệ lấp khung giờ
-- Q18 — Có bổ sung vai trò Admin vào hệ thống không?
 - Q19 — Có đề xuất khung giờ sớm hơn cho bệnh nhân đã có lịch không?
 
 **Assumptions**
@@ -53,7 +52,6 @@
 - Chỉ Medical Staff được đưa bệnh nhân vào danh sách chờ
 - Thông báo đi qua chức năng Thông báo lịch khám hiện có
 - Khung giờ được giữ trong lúc đề xuất đang chờ phản hồi
-- Khung giờ mới thêm theo kế hoạch khám cũng kích hoạt đề xuất
 
 ---
 
@@ -84,11 +82,11 @@
 
 | ID | Vấn đề | Mức độ | Cách xử lý |
 | --- | --- | --- | --- |
-| R-01 | Actors gồm Admin nhưng Business Rule ghi "hệ thống chỉ có 2 vai trò: patient và staff" | High | Đề xuất bổ sung vai trò Admin. Các story của Admin chưa đưa vào nhóm Must |
+| R-01 | Actors gồm Admin nhưng Business Rule ghi "hệ thống chỉ có 2 vai trò: patient và staff" | High | Giữ 2 vai trò trong phiên bản này; các story của Admin (US-12, US-13, US-14) để Won't |
 | R-03 | Thông báo lịch khám là chức năng hiện có, nhưng Database và API hiện có không có phần thông báo | High | Xác nhận kênh thông báo hiện có. Nếu chưa có thì bổ sung chức năng thông báo vào phạm vi |
 | R-06 | Ưu tiên tuyệt đối có thể khiến bệnh nhân mức ưu tiên thấp chờ vô hạn | High | Ghi thành Open Question cho stakeholder. Medical Staff giám sát thứ tự xét qua US-09 |
 
-**Trạng thái sẵn sàng cho Activity 2: sẵn sàng có điều kiện.** Cần chốt R-01 (vai trò Admin), R-02 (cách đổi lịch hiện có) và R-03 (kênh thông báo) trước khi thiết kế.
+**Trạng thái sẵn sàng cho Activity 2: sẵn sàng có điều kiện.** Cần chốt R-02 (cách đổi lịch hiện có) và R-03 (kênh thông báo) trước khi thiết kế.
 
 ---
 

@@ -5,10 +5,10 @@
 | Thành phần | Kết quả | Nhận xét |
 | --- | --- | --- |
 | Business Problem Canvas | Đủ | Có vấn đề nghiệp vụ, mục tiêu, giá trị, stakeholders, in/out scope, constraints, success criteria |
-| Requirement Clarification Log | Đủ | 19 câu hỏi: 14 đã trả lời, 5 còn mở |
-| User Story Backlog | Đủ | 14 user story, phủ đủ 3 actor Patient, Medical Staff, Admin và 5 Business Goal |
+| Requirement Clarification Log | Đủ | 19 câu hỏi: 15 đã trả lời, 4 còn mở |
+| User Story Backlog | Đủ | 14 user story theo 3 actor Patient, Medical Staff, Admin (story của Admin để Won't) và 5 Business Goal |
 | Acceptance Criteria | Đủ | 17 tiêu chí cho US-06, US-02, US-07; có Happy, Alternative, Exception Flow |
-| MoSCoW Prioritization | Đủ | 7 Must, 3 Should, 3 Could, 1 Won't |
+| MoSCoW Prioritization | Đủ | 7 Must, 2 Should, 1 Could, 4 Won't |
 
 ## 2. Các gap / mâu thuẫn
 
@@ -32,9 +32,7 @@
 
 | ID | Giả định | Cần xác nhận với |
 | --- | --- | --- |
-| A-01 | Bổ sung vai trò Admin vào hệ thống | Admin |
 | A-02 | Thông báo đi qua chức năng Thông báo lịch khám hiện có | Admin, Medical Staff |
-| A-03 | Khung giờ mới thêm theo kế hoạch khám cũng kích hoạt đề xuất | Medical Staff |
 | A-04 | Khung giờ được giữ cho đề xuất, không đặt trực tiếp được trong thời gian chờ phản hồi | Medical Staff |
 | A-05 | X = 15 phút, thời gian tối thiểu trước giờ khám = 30 phút | Admin, Medical Staff |
 | A-06 | Chỉ Medical Staff đưa bệnh nhân vào danh sách chờ | Medical Staff |
@@ -44,7 +42,7 @@
 
 | ID | Đề xuất |
 | --- | --- |
-| R-01 | Chốt bổ sung vai trò Admin, hoặc giao các chức năng cấu hình cho Medical Staff |
+| R-01 | Đã quyết định: chưa bổ sung Admin trong phiên bản này; US-12, US-13, US-14 để Won't |
 | R-02 | Làm rõ cách đổi lịch đang thực hiện để xác định điểm kích hoạt danh sách chờ |
 | R-03 | Xác nhận kênh thông báo hiện có; nếu chưa có thì bổ sung chức năng thông báo vào phạm vi |
 | R-04 | Giữ US-04 ở Won't cho đến khi stakeholder quyết định phạm vi Rescheduling |
@@ -65,7 +63,7 @@
 | Hạng mục | Trạng thái |
 | --- | --- |
 | User Stories Must và Acceptance Criteria | Sẵn sàng |
-| R-01 Vai trò Admin | Cần chốt trước khi thiết kế |
+| R-01 Vai trò Admin | Đã quyết định: giữ 2 vai trò, Admin để phiên bản sau |
 | R-02 Cách đổi lịch hiện có | Cần chốt trước khi thiết kế |
 | R-03 Kênh thông báo | Cần chốt trước khi thiết kế |
 | R-05, R-06 Tiêu chí ưu tiên, công bằng | Không chặn thiết kế |

@@ -13,6 +13,6 @@
 | US-09 | Là Medical Staff, tôi muốn xem danh sách chờ theo thứ tự xét và trạng thái các đề xuất, để kiểm soát và giải thích được kết quả điều phối | Medical Staff | Giám sát được việc hệ thống tự động đề xuất | In scope | BG-01, BG-03 |
 | US-10 | Là Medical Staff, tôi muốn gỡ bệnh nhân khỏi danh sách chờ hoặc cập nhật mức ưu tiên, để danh sách chờ phản ánh đúng nhu cầu hiện tại | Medical Staff | Danh sách chờ luôn đúng thực tế | In scope | BG-01 |
 | US-11 | Là Medical Staff, tôi muốn được thông báo khi khung giờ đã được lấp hoặc không có bệnh nhân nào nhận, để kịp xử lý khi cần | Medical Staff | Nắm kết quả điều phối không cần kiểm tra thủ công | In scope | BG-03 |
-| US-12 | Là Admin, tôi muốn cấu hình thời gian phản hồi X phút và thời gian tối thiểu trước giờ khám, để điều chỉnh cơ chế đề xuất theo thực tế vận hành | Admin | Tham số đề xuất điều chỉnh được | In scope | BG-03, BG-04 |
-| US-13 | Là Admin, tôi muốn quản lý danh mục mức ưu tiên y tế, để thống nhất cách phân loại trong toàn bệnh viện | Admin | Phân loại mức ưu tiên thống nhất | In scope | BG-01 |
-| US-14 | Là Admin, tôi muốn xem tỷ lệ khung giờ trống được lấp và thời gian lấp trung bình, để đánh giá hiệu quả chức năng | Admin | Đo được hiệu quả chức năng | In scope | BG-03, BG-04 |
+| US-12 | Là Admin, tôi muốn cấu hình thời gian phản hồi X phút và thời gian tối thiểu trước giờ khám, để điều chỉnh cơ chế đề xuất theo thực tế vận hành | Admin | Tham số đề xuất điều chỉnh được | Out of scope | BG-03, BG-04 |
+| US-13 | Là Admin, tôi muốn quản lý danh mục mức ưu tiên y tế, để thống nhất cách phân loại trong toàn bệnh viện | Admin | Phân loại mức ưu tiên thống nhất | Out of scope | BG-01 |
+| US-14 | Là Admin, tôi muốn xem tỷ lệ khung giờ trống được lấp và thời gian lấp trung bình, để đánh giá hiệu quả chức năng | Admin | Đo được hiệu quả chức năng | Out of scope | BG-03, BG-04 |
