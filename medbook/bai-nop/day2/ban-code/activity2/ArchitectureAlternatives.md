@@ -14,9 +14,9 @@
 
 | Câu hỏi | Nhóm ghi nhận |
 | --- | --- |
-| Các phương án có thực sự khác nhau về architectural approach không? | |
-| Mỗi phương án có giải quyết các Requirement quan trọng không? | |
-| AI có bỏ sót khả năng Reuse thành phần hiện tại không? | |
-| Có component/service mới nào được tạo ra nhưng chưa thực sự cần thiết không? | |
-| Có phương án nào gây thay đổi quá lớn so với Requirement? | |
-| Assumption hoặc Open Question nào có thể làm thay đổi tính khả thi của phương án? | |
+| Các phương án có thực sự khác nhau về architectural approach không? | Có. A xử lý luôn trong request, B ghi sự kiện vào DB rồi có vòng quét xử lý, C tách hẳn ra broker và worker. Ba cách tổ chức khác nhau thật chứ không chỉ khác chi tiết code. |
+| Mỗi phương án có giải quyết các Requirement quan trọng không? | A không đáp ứng US-07: không ai gọi API thì đề xuất không bao giờ hết hạn. B và C đáp ứng đủ các story Must. |
+| AI có bỏ sót khả năng Reuse thành phần hiện tại không? | Không thấy sót. Nhóm thấy ý dùng trạng thái `held` khá hay, vì nhờ vậy API xem slot trống và đặt lịch cũ không phải sửa gì. |
+| Có component/service mới nào được tạo ra nhưng chưa thực sự cần thiết không? | Ở phương án C: broker, worker và notification service riêng là thừa so với quy mô một bệnh viện. |
+| Có phương án nào gây thay đổi quá lớn so với Requirement? | Phương án C, vì phải thêm hạ tầng và đổi cả cách triển khai, trong khi requirement không đòi hỏi tới mức đó. |
+| Assumption hoặc Open Question nào có thể làm thay đổi tính khả thi của phương án? | Nếu sau này cần SMS/email hoặc mở rộng cho nhiều bệnh viện thì B sẽ không đủ, lúc đó nên xem lại C. B cũng đang giả định ứng dụng chủ yếu chạy một tiến trình. |

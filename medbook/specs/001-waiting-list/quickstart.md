@@ -31,3 +31,5 @@ npm test && npm run lint      # 14 test cũ + test waitlist đều xanh
 | 18 | Đồng thời | Hai `tick()` chạy song song trên cùng event | Đúng một offer pending cho S1 |
 | 19 | US-08 | Mục chờ của Bình đang có offer pending cho S1; S2 (khác giờ, cùng chuyên khoa) được giải phóng | Không tạo offer S2 cho Bình; offer S2 cho người kế tiếp |
 | 20 | Idempotency | Bình accept hai lần; accept offer đã `cancelled` | 409 "Đề xuất đã được xử lý"; 409 "Khung giờ không còn khả dụng"; chỉ một appointment |
+| 21 | WL-BR-11 | Staff đổi giờ S1 khi Bình đang có offer pending | Offer `cancelled`; Bình có notification; S1 `available` và có sự kiện giải phóng slot; vòng quét sau tạo offer mới với giờ mới |
+| 22 | FR-003a | S1 (09:00) được giải phóng trước S2 (14:00), cùng chuyên khoa; Bình ưu tiên cao nhất | Bình nhận offer S1; S2 được xét sau và đề xuất cho An (mục chờ của Bình đang có offer pending) |

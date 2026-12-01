@@ -14,6 +14,8 @@
 | POST | `/api/offers/:id/decline` | Patient | Từ chối đề xuất | US-02, WL-BR-09 |
 | GET | `/api/offers?status=` | Medical Staff | Trạng thái các đề xuất kèm bệnh nhân, slot | US-09 |
 | GET | `/api/notifications?since=` | Patient, Medical Staff | Thông báo của người gọi | US-01, US-11, WL-BR-12 |
+| GET | `/api/waitlist-settings` | Admin | Xem thời gian phản hồi, thời gian tối thiểu — Cần xác nhận R-01 | US-12 |
+| PUT | `/api/waitlist-settings` | Admin | Cập nhật thời gian phản hồi, thời gian tối thiểu — Cần xác nhận R-01 | US-12, WL-BR-14 |
 
 ## Phản hồi của chấp nhận / từ chối đề xuất
 
@@ -31,8 +33,8 @@
 | Method | Path | Thay đổi | Requirement |
 | --- | --- | --- | --- |
 | POST | `/api/appointments/:id/cancel` | Ghi thêm sự kiện SlotReleased; request/response giữ nguyên | US-06 |
-| POST | `/api/slots` | Ghi thêm sự kiện SlotReleased | US-06 |
-| PUT | `/api/slots/:id` | Mở lại slot → SlotReleased; chặn slot `held` → hủy đề xuất; mở lại slot `held` → 409; chạy trong giao dịch | US-06, US-08 |
+| POST | `/api/slots` | Ghi thêm sự kiện SlotReleased (Cần xác nhận A-03) | US-06 |
+| PUT | `/api/slots/:id` | Mở lại slot → SlotReleased; chặn hoặc đổi giờ slot `held` → hủy đề xuất (đổi giờ: nhả slot, ghi SlotReleased); mở lại slot `held` → 409; chạy trong giao dịch | US-06, US-08 |
 | GET | `/api/slots` | Có thể trả `status: "held"` | US-09 |
 | POST | `/api/appointments` | Slot `held` bị từ chối 409 như slot đã đặt | WL-BR-07 |
 | GET | `/api/slots/available`, `/api/doctors/:id/slots` | Không đổi; slot `held` không xuất hiện | WL-BR-07 |

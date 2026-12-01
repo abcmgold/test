@@ -37,14 +37,14 @@
 
 ## R4. Kích hoạt đề xuất
 
-**Decision**: Bảng outbox `slot_release_events`, ghi trong cùng giao dịch với thao tác giải phóng slot; Offer Engine xử lý bằng `for update skip locked`.
+**Decision**: Bảng outbox `slot_release_events`, ghi trong cùng giao dịch với thao tác giải phóng slot; Offer Engine lấy sự kiện theo thứ tự phát sinh (`order by created_at, id`) và khóa bằng `for update skip locked`; mỗi sự kiện xử lý trong một giao dịch riêng nên khung giờ trống trước được đề xuất trước (FR-003a, Q8).
 **Rationale**: Không mất sự kiện khi ứng dụng dừng; service hiện có không gọi service mới (constitution III); an toàn khi chạy nhiều bản.
 
 ## R5. Thông báo
 
 **Decision**: Bảng `notifications` trong ứng dụng; client đọc qua `GET /api/notifications` (polling 30 giây).
 **Rationale**: Hệ thống hiện tại **không có** bảng/API thông báo (R-03 của Activity 1); xây mới mức tối thiểu, ghi trong cùng giao dịch với thay đổi trạng thái → không có trường hợp đề xuất tồn tại mà thông báo không được ghi.
-**Cần xác nhận**: Thông báo cho bác sĩ (BR-04) — bác sĩ không có tài khoản.
+**Đã chốt (Q24, 2026-12-01)**: Không thông báo cho bác sĩ (BR-04) trong tính năng này — bác sĩ không có tài khoản.
 
 ## R6. Múi giờ
 
@@ -68,8 +68,14 @@
 
 **Decision**: Chỉ mục duy nhất `one_pending_offer_per_entry`; bước chọn ứng viên loại mục chờ đang có đề xuất pending.
 **Rationale**: Phát hiện từ review thiết kế — nếu không, một mục chờ có thể nhận nhiều đề xuất cho các slot khác giờ và bệnh nhân chấp nhận cả hai sẽ có hai lịch cho cùng một nhu cầu.
-**Cần xác nhận**: Một bệnh nhân có nhiều mục chờ ở các chuyên khoa khác nhau có được giữ nhiều đề xuất cùng lúc không; sau khi nhận lịch, các mục chờ ở chuyên khoa khác giữ nguyên hay gỡ (thiết kế hiện tại: được giữ nhiều đề xuất nếu không trùng giờ; mục chờ chuyên khoa khác giữ nguyên).
+**Đã chốt (2026-12-01, Q20–Q21)**: Một bệnh nhân có nhiều mục chờ ở các chuyên khoa khác nhau được giữ nhiều đề xuất cùng lúc nếu không trùng giờ; sau khi nhận lịch, mục chờ ở chuyên khoa khác giữ nguyên. Thiết kế hiện tại không đổi.
 
 ## R11. Đổi lịch
 
-**Cần xác nhận (R-02)**: Hệ thống chưa có API đổi lịch. Thiết kế dùng hủy lịch, mở lại slot, tạo slot làm điểm kích hoạt; khi có API đổi lịch, chỉ cần ghi thêm sự kiện `SlotReleased` cho slot cũ.
+**Đã chốt (Q23, 2026-12-01)**: Đổi lịch ngoài phạm vi tính năng này. Hệ thống chưa có API đổi lịch. Thiết kế dùng hủy lịch, mở lại slot, tạo slot làm điểm kích hoạt; khi có API đổi lịch, chỉ cần ghi thêm sự kiện `SlotReleased` cho slot cũ.
+
+## R12. Đổi giờ khung giờ đang giữ cho đề xuất
+
+**Decision**: `PUT /api/slots/:id` đổi `startTime`/`endTime` của slot `held` → trong cùng giao dịch: đề xuất `pending → cancelled` (reason `slot_adjusted`), thông báo bệnh nhân, slot `held → available`, ghi `SlotReleased(offer_closed)`; vòng quét sau xác định lại ứng viên với giờ mới.
+**Rationale**: WL-BR-11 (vế "điều chỉnh"); `PUT /api/slots/:id` hiện cho đổi giờ, nếu không xử lý thì đề xuất treo với giờ cũ.
+**Alternatives considered**: Chặn đổi giờ slot `held` (409) — bị loại vì cản việc điều chỉnh lịch làm việc của bác sĩ; giữ đề xuất và cập nhật giờ — bị loại vì bệnh nhân đã nhận đề xuất theo giờ cũ.

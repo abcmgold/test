@@ -6,7 +6,7 @@
 **Focus**: actor & quyền · luật chọn ứng viên · vòng đời đề xuất · xung đột · thông báo · riêng tư
 **Nguồn đối chiếu**: `WB-2 1.docx`
 
-**Note**: `[x]` = spec đã đáp ứng; `[ ]` = còn mở, liên kết sang `bai-nop/day2/RequirementReview.md`.
+**Note**: `[x]` = spec đã đáp ứng; `[ ]` = còn mở, liên kết sang `bai-nop/day2/ban-code/activity1/RequirementReview.md`.
 
 ## Requirement Completeness
 
@@ -14,8 +14,8 @@
 - [x] CHK002 - Đủ các nguồn tạo khung giờ trống trong Business Problem (hủy lịch, bác sĩ thay đổi lịch làm việc, điều chỉnh kế hoạch khám) được nêu là sự kiện kích hoạt? [Completeness, Spec §FR-003]
 - [x] CHK003 - Có yêu cầu cho danh sách chờ rỗng / tất cả từ chối / hết hạn? [Coverage, Spec §FR-014, §US4]
 - [x] CHK004 - "Thông báo đầy đủ cho tất cả các bên" có người nhận và nội dung cụ thể? [Completeness, Spec §FR-016]
-- [ ] CHK005 - Có thời hạn tối đa cho một mục chờ? [Gap → R-13]
-- [ ] CHK006 - Có yêu cầu lưu vết ai thêm/gỡ/đổi mức ưu tiên? [Gap → R-07]
+- [x] CHK005 - Có thời hạn tối đa cho một mục chờ? [Gap → R-13; đã quyết Q22: không tự hết hạn, Spec §FR-002a]
+- [x] CHK006 - Có yêu cầu lưu vết ai thêm/gỡ/đổi mức ưu tiên? [Gap → R-07; đã quyết Q26: Could, ngoài MVP]
 
 ## Requirement Clarity
 

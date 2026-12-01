@@ -109,10 +109,7 @@ Từ chối hoặc hết hạn → chuyển bệnh nhân kế tiếp; hết bệ
 
 **Cần bổ sung**
 
-- Quyết định Q15 (tiêu chí y tế mức ưu tiên), Q16 (chống chờ vô hạn).
-- Cách đổi lịch được thực hiện (R-02) và kênh thông báo cho bác sĩ (BR-04).
-- Một bệnh nhân có được giữ nhiều đề xuất ở các chuyên khoa khác nhau cùng lúc không; sau khi nhận lịch, các mục chờ ở chuyên khoa khác xử lý thế nào.
-- Acceptance Criteria cho US-01, US-05, US-08, US-09.
+- *(Đã xử lý 2026-12-01)* Các câu hỏi mở đã chốt (Q15–Q17, Q20–Q27 trong RequirementClarification.md); AC cho US-01, US-05, US-08, US-09 đã bổ sung. Bước tiếp: `/speckit-tasks`.
 
 ---
 

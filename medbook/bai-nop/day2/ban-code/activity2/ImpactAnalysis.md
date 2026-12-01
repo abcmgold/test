@@ -13,7 +13,7 @@
 | **Technical constraints** | Node 20, Express 4, PostgreSQL 16, SQL thuần · không thêm dependency runtime · route → service → repository, service không gọi service · giữ nguyên 16 API và 14 test · đổi trạng thái slot trong giao dịch có khóa dòng · hệ thống **chưa có** tác vụ chạy nền |
 | **Security / Privacy constraints** | Xác thực demo qua header, giả mạo được → kiểm tra quyền sở hữu ở tầng service · mức ưu tiên y tế là thông tin nhạy cảm · lỗi không lộ chi tiết CSDL |
 | **Hiện trạng khác mô tả của WB-2** | Không có API **đổi lịch** · không có bảng/API **thông báo** · không có vai trò **admin** (giữ nguyên trong phiên bản này) |
-| **Open Questions / Assumptions** | Cần xác nhận: cách đổi lịch được thực hiện (R-02) · kênh thông báo cho bác sĩ (BR-04) · tiêu chí y tế từng mức ưu tiên (Q15) · chống chờ vô hạn (Q16) · một bệnh nhân có được giữ nhiều đề xuất ở các chuyên khoa khác nhau cùng lúc không · sau khi nhận lịch ở một chuyên khoa, mục chờ ở chuyên khoa khác xử lý thế nào |
+| **Open Questions / Assumptions** | *(Đã chốt 2026-12-01)* Đổi lịch ngoài phạm vi, kích hoạt bằng hủy / mở lại / thêm slot (Q23) · không thông báo bác sĩ (Q24) · tiêu chí y tế ngoài hệ thống (Q15) · chống chờ vô hạn Won't MVP (Q16) · được giữ nhiều đề xuất ở các chuyên khoa khác nhau nếu không trùng giờ (Q20) · mục chờ chuyên khoa khác giữ nguyên (Q21) |
 
 ## 2. Impact Analysis
 
@@ -22,15 +22,15 @@
 | US-05 | Waitlist (waitlist.routes, waitlistService, waitlistRepository) | New | `POST/GET/PATCH /api/waitlist`, `POST /api/waitlist/:id/remove`; bảng `waitlist_entries` | Medium |
 | US-05 | doctorRepository (chuyên khoa, bác sĩ) | Reuse | `specializations`, `doctors` | Low |
 | US-06 / AC-06.1 | appointmentService.cancelAppointment | Extend | `POST /api/appointments/:id/cancel`; ghi `slot_release_events` trong cùng giao dịch | High |
-| US-06 / AC-06.2 | Đổi lịch (BR-05) | **Cần xác nhận** | Hệ thống chưa có API đổi lịch; tạm dùng luồng hủy lịch và mở lại slot làm điểm kích hoạt | High |
+| US-06 / AC-06.2 | Đổi lịch (BR-05) | **Ngoài phạm vi (Q23, chốt 2026-12-01)** | Hệ thống chưa có API đổi lịch; dùng luồng hủy lịch và mở lại slot làm điểm kích hoạt; AC-06.2 đã viết lại | High |
 | US-06 | slotService.updateSlot (mở lại slot) | Extend | `PUT /api/slots/:id`; ghi `slot_release_events`; chuyển vào giao dịch có khóa dòng | High |
 | US-06 | slotService.createSlot (thêm slot theo kế hoạch khám) | Extend | `POST /api/slots`; ghi `slot_release_events` | Medium |
 | US-06 / AC-06.1–06.6 | Offer Engine (offerEngine, offerService, offerRepository) | New | `appointment_offers`, `slot_release_events` | High |
 | US-06 / AC-06.1 | slotRepository | Extend | `slots.status` thêm `held`; khóa slot kèm ngày, giờ, bác sĩ | High |
 | US-06 / AC-06.4, US-02 / AC-02.6 | appointmentRepository | Extend | Truy vấn lịch hoạt động trùng giờ của bệnh nhân (BR-02) | Medium |
 | US-06 / AC-06.1 | GET slot còn trống, đặt lịch | Reuse | `GET /api/slots/available`, `GET /api/doctors/:id/slots`, `POST /api/appointments` — slot `held` tự bị loại | Low |
-| US-01 | Notification (notifications.routes, notificationService, notificationRepository) | New | `GET /api/notifications`; bảng `notifications` | Medium |
-| US-01 / BR-04 | Thông báo cho bác sĩ | **Cần xác nhận** | Bác sĩ không có tài khoản, chưa có kênh nhận thông báo | Medium |
+| US-01 | Notification (notifications.routes, notificationService, notificationRepository) | New | `GET /api/notifications`; bảng `notifications` — xây mới theo hướng xử lý R-03 của Activity 1 ("nếu chưa có thì bổ sung chức năng thông báo vào phạm vi") | Medium |
+| US-01 / BR-04 | Thông báo cho bác sĩ | **Ngoài phạm vi (Q24, chốt 2026-12-01)** | Bác sĩ không có tài khoản, chưa có kênh nhận thông báo | Medium |
 | US-02 / AC-02.1–02.6 | Offer (offers.routes, offerService) | New | `GET /api/my-offers`, `POST /api/offers/:id/accept`, `POST /api/offers/:id/decline` | High |
 | US-02 / AC-02.1 | appointmentRepository.create, slotRepository.updateStatus | Reuse | `appointments`, `slots` | Medium |
 | US-02 / AC-02.1 | Xác nhận lịch | Reuse | `POST /api/appointments/:id/confirm` (BR-10) | Low |
@@ -52,7 +52,7 @@
 | Đặt lịch | `appointmentService.bookAppointment` | Không sửa code; slot `held` bị từ chối 409 như slot đã đặt |
 | Tìm khung giờ trống | `slotRepository.listAvailable`, `listAvailableByDoctor` | Không sửa code; slot `held` không hiển thị |
 | Xác nhận lịch | `appointmentService.confirmAppointment` | Không sửa; lịch tạo từ đề xuất đi qua luồng này |
-| Đổi lịch | — | **Cần xác nhận**: hệ thống chưa có luồng này |
+| Đổi lịch | — | **Ngoài phạm vi (Q23)**: hệ thống chưa có luồng này |
 | Khởi động hệ thống | `server.js` | Thêm Offer Engine chạy nền |
 
 ## 4. Dependency, Constraint và Risk
@@ -72,9 +72,9 @@
 
 | Câu hỏi | Nhóm ghi nhận |
 | --- | --- |
-| Task-specific Context có đúng và đủ cho Impact Analysis không? | |
-| AI có bỏ sót Requirement, AC hoặc Business Rule quan trọng không? | |
-| Các module / service / API / data bị ảnh hưởng có chính xác không? | |
-| Phân loại Reuse / Extend / New có hợp lý không? | |
-| Constraint hoặc risk quan trọng nào bị bỏ sót? | |
-| Open Question nào cần được làm rõ trước khi thiết kế kiến trúc? | |
+| Task-specific Context có đúng và đủ cho Impact Analysis không? | Bản đầu chưa có phần này, nhóm yêu cầu AI bổ sung. Khi đối chiếu với code thật thì thấy WB-2 ghi hệ thống có Đổi lịch, Thông báo nhưng code không có, nên phải ghi rõ ở dòng "Hiện trạng khác mô tả của WB-2". Sau khi sửa thì nhóm thấy đủ. |
+| AI có bỏ sót Requirement, AC hoặc Business Rule quan trọng không? | Có sót. AI bỏ qua vế "điều chỉnh" của WL-BR-11, trong khi API sửa slot hiện cho đổi giờ, và cũng chưa nói thứ tự xử lý khi nhiều slot cùng trống (Q8). Nhóm đã yêu cầu bổ sung luồng E5b và thứ tự lấy sự kiện cho Offer Engine. |
+| Các module / service / API / data bị ảnh hưởng có chính xác không? | Nhóm có mở code ra đối chiếu lại appointmentService, slotService và các repository, thấy đúng. Riêng `PUT /api/slots/:id` hiện đang kiểm tra rồi mới ghi, không nằm trong transaction, nên phải ghi thành risk. |
+| Phân loại Reuse / Extend / New có hợp lý không? | Hợp lý. Đặt lịch và xem slot trống giữ nguyên được nhờ thêm trạng thái `held`. Notification phải để New vì hệ thống chưa có chức năng này, đúng như R-03 đã dự trù. |
+| Constraint hoặc risk quan trọng nào bị bỏ sót? | Ban đầu thiếu lệch múi giờ (DB chạy UTC, giờ khám theo giờ VN) và trường hợp một mục chờ nhận 2 đề xuất. Cả hai đã được thêm vào bảng risk. |
+| Open Question nào cần được làm rõ trước khi thiết kế kiến trúc? | Admin, slot mới kích hoạt đề xuất và mốc tính hạn nhóm đã chốt. Còn lại R-02 (đổi lịch) và kênh thông báo cho bác sĩ, hai cái này tạm để ngoài phạm vi. |

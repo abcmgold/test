@@ -23,7 +23,7 @@ Quy ước giữ nguyên hệ thống hiện có: header `X-Demo-User-Id`; thàn
 | --- | --- |
 | `POST /api/appointments/:id/cancel` | Ghi thêm sự kiện giải phóng slot |
 | `POST /api/slots` | Ghi thêm sự kiện giải phóng slot (`created`) |
-| `PUT /api/slots/:id` | Mở lại slot → ghi sự kiện; chặn slot `held` → hủy đề xuất; mở lại slot `held` → 409 "Khung giờ đang giữ cho đề xuất"; chạy trong giao dịch |
+| `PUT /api/slots/:id` | Mở lại slot → ghi sự kiện; chặn hoặc đổi giờ slot `held` → hủy đề xuất (đổi giờ: nhả slot, ghi sự kiện giải phóng slot); mở lại slot `held` → 409 "Khung giờ đang giữ cho đề xuất"; chạy trong giao dịch |
 | `GET /api/slots` | Có thể trả `status: "held"` |
 | `POST /api/appointments` | Slot `held` → 409 "Khung giờ đã được đặt" (hành vi hiện có cho mọi slot khác `available`) |
 

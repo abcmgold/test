@@ -36,7 +36,7 @@ thật duy nhất; không giữ trạng thái trong bộ nhớ (phương án B �
 | III. Phân lớp, service không gọi service | ✅ / ✅ `appointmentService`, `slotService` chỉ gọi `slotEventRepository`; `offerService` chỉ gọi repository; `offerEngine` (worker) gọi `offerService` |
 | IV. SQL tham số hóa | ✅ / ✅ Repository mới theo mẫu hiện có |
 | V. Đồng thời an toàn | ✅ / ✅ Khóa `slots` → `appointment_offers` theo cùng thứ tự; chỉ mục duy nhất `one_pending_offer_per_slot`, `one_pending_offer_per_entry`, `one_offer_per_entry_slot`, `one_waiting_entry_per_patient_spec`; `for update skip locked` cho vòng quét |
-| VI. Luật có mã và nguồn | ✅ / ✅ WL-BR-01…16 (`bai-nop/day2/BusinessRules.md`); điểm chưa chốt ghi "Cần xác nhận" |
+| VI. Luật có mã và nguồn | ✅ / ✅ WL-BR-01…16 (`bai-nop/day2/ban-code/activity1/BusinessRules.md`); điểm chưa chốt ghi "Cần xác nhận" |
 | VII. Tài liệu trước code | ✅ spec → plan → tasks |
 | VIII. Test từ AC | ✅ / ✅ Quickstart liệt kê kịch bản theo AC-06.x, AC-02.x, AC-07.x; có test đồng thời |
 
@@ -72,11 +72,11 @@ src/
 │   └── notificationRepository.js           # MỚI
 ├── services/
 │   ├── appointmentService.js               # SỬA: cancel → ghi slot_release_event
-│   ├── slotService.js                      # SỬA: create/reopen → ghi event; chặn slot held → hủy offer; updateSlot trong giao dịch
+│   ├── slotService.js                      # SỬA: create/reopen → ghi event; chặn slot held → hủy offer; đổi giờ slot held → hủy offer, nhả slot, ghi event; updateSlot trong giao dịch
 │   ├── waitlistService.js                  # MỚI
 │   ├── offerService.js                     # MỚI (chọn ứng viên, accept/decline/expire)
 │   └── notificationService.js              # MỚI
-├── workers/offerEngine.js                  # MỚI (vòng quét: xử lý event + hết hạn)
+├── workers/offerEngine.js                  # MỚI (vòng quét: xử lý event theo thứ tự phát sinh + hết hạn)
 └── routes/
     ├── waitlist.routes.js                  # MỚI
     ├── offers.routes.js                    # MỚI
