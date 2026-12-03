@@ -69,9 +69,56 @@ export function monogram(name) {
    mang nghĩa khác nhau, nên tách hai hàm để nhãn không bị lẫn. */
 
 export function slotChip(status) {
+  if (status === "held") return '<span class="chip chip--pending">Đang giữ cho đề xuất</span>';
   return status === "available"
     ? '<span class="chip chip--open">Còn trống</span>'
     : '<span class="chip chip--busy">Đã đặt</span>';
+}
+
+/* ─────────────  Danh sách chờ: đề xuất và thông báo  ───────────── */
+
+const OFFER_CHIPS = {
+  pending: '<span class="chip chip--pending">Chờ phản hồi</span>',
+  accepted: '<span class="chip chip--done">Đã nhận</span>',
+  declined: '<span class="chip chip--off">Đã từ chối</span>',
+  expired: '<span class="chip chip--off">Hết hạn</span>',
+  cancelled: '<span class="chip chip--off">Đã hủy</span>',
+};
+
+export function offerChip(status) {
+  return OFFER_CHIPS[status] || "";
+}
+
+export function offerRowState(status) {
+  if (status === "pending") return "is-pending";
+  if (status === "accepted") return "is-done";
+  return "is-off";
+}
+
+/** "14:05 · 02/12" theo giờ máy người dùng. */
+export function shortDateTime(iso) {
+  const date = new Date(iso);
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${pad(date.getHours())}:${pad(date.getMinutes())} · ${pad(date.getDate())}/${pad(date.getMonth() + 1)}`;
+}
+
+export function minutesLeft(iso) {
+  return Math.max(0, Math.ceil((new Date(iso).getTime() - Date.now()) / 60000));
+}
+
+export function renderNotifications(node, items) {
+  node.innerHTML = items.length
+    ? items
+        .map(
+          (item) => `
+            <li class="note note--${escapeHtml(item.type)}">
+              <span class="note-time">${escapeHtml(shortDateTime(item.createdAt))}</span>
+              <span class="note-text">${escapeHtml(item.message)}</span>
+            </li>
+          `,
+        )
+        .join("")
+    : `<li>${empty("Chưa có thông báo.")}</li>`;
 }
 
 export function appointmentChip(status) {

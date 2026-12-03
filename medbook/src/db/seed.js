@@ -3,6 +3,10 @@ const { pool } = require("./pool");
 async function resetData() {
   await pool.query(`
     truncate table
+      notifications,
+      appointment_offers,
+      slot_release_events,
+      waitlist_entries,
       appointments,
       slots,
       doctors,
@@ -109,6 +113,17 @@ async function seed(options = {}) {
     select setval('doctors_id_seq', coalesce((select max(id) from doctors), 1));
     select setval('slots_id_seq', coalesce((select max(id) from slots), 1));
     select setval('appointments_id_seq', coalesce((select max(id) from appointments), 1));
+  `);
+
+  // Mục chờ mẫu (chỉ thêm nếu chưa có). Dùng Tai mũi họng và Nhi khoa để demo.
+  await pool.query(`
+    insert into waitlist_entries (id, patient_id, specialization_id, doctor_id, priority, note, created_by) values
+      (1, 3, 4, null, 2, 'Viêm xoang tái phát', 2),
+      (2, 4, 4, 5, 3, 'Đau tai cấp, cần khám sớm', 2),
+      (3, 5, 3, null, 1, null, 2)
+    on conflict do nothing;
+
+    select setval('waitlist_entries_id_seq', coalesce((select max(id) from waitlist_entries), 1));
   `);
 }
 

@@ -61,9 +61,24 @@ async function findDetailedById(id) {
   return rows[0] || null;
 }
 
+// Khóa dòng slot. Trả thêm thông tin giờ khám (giờ Việt Nam) cho danh sách chờ.
 async function findForUpdate(client, slotId) {
   const result = await client.query(
-    "select id, status from slots where id = $1 for update",
+    `select
+       s.id,
+       s.status,
+       s.doctor_id,
+       d.name as doctor_name,
+       d.specialization_id,
+       to_char(s.date, 'YYYY-MM-DD') as date,
+       to_char(s.start_time, 'HH24:MI') as start_time,
+       to_char(s.end_time, 'HH24:MI') as end_time,
+       extract(epoch from ((s.date + s.start_time) at time zone 'Asia/Ho_Chi_Minh') - now())::float
+         as seconds_until_start
+     from slots s
+     join doctors d on d.id = s.doctor_id
+     where s.id = $1
+     for update of s`,
     [slotId],
   );
   return result.rows[0] || null;
@@ -71,6 +86,39 @@ async function findForUpdate(client, slotId) {
 
 async function updateStatus(client, slotId, status) {
   await client.query("update slots set status = $2 where id = $1", [slotId, status]);
+}
+
+// Chuyển trạng thái có điều kiện (Constitution V).
+async function setStatus(client, slotId, fromStatus, toStatus) {
+  const result = await client.query(
+    "update slots set status = $3 where id = $1 and status = $2 returning id",
+    [slotId, fromStatus, toStatus],
+  );
+  return result.rows[0] || null;
+}
+
+async function createSlotTx(client, { doctorId, date, startTime, endTime, status = "available" }) {
+  const result = await client.query(
+    `insert into slots (doctor_id, date, start_time, end_time, status)
+     values ($1, $2, $3, $4, $5)
+     returning id`,
+    [doctorId, date, startTime, endTime, status],
+  );
+  return result.rows[0];
+}
+
+async function updateSlotTx(client, { id, startTime, endTime, status }) {
+  const result = await client.query(
+    `update slots
+     set
+       start_time = coalesce($2, start_time),
+       end_time = coalesce($3, end_time),
+       status = coalesce($4, status)
+     where id = $1
+     returning id`,
+    [id, startTime || null, endTime || null, status || null],
+  );
+  return result.rows[0] || null;
 }
 
 async function updateSlot({ id, startTime, endTime, status }) {
@@ -96,5 +144,8 @@ module.exports = {
   findDetailedById,
   findForUpdate,
   updateStatus,
+  setStatus,
+  createSlotTx,
+  updateSlotTx,
   updateSlot,
 };

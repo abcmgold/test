@@ -1325,3 +1325,41 @@ select {
     scroll-behavior: auto !important;
   }
 }
+
+/* ─────────────  Danh sách chờ: thông báo  ───────────── */
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: var(--gap-2) var(--gap-5) var(--gap-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-2);
+  max-height: 22rem;
+  overflow-y: auto;
+}
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: var(--gap-2) var(--gap-3);
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.note--offer_created,
+.note--slot_unfilled {
+  border-left-color: var(--warn-line);
+}
+.note--offer_accepted,
+.note--slot_filled {
+  border-left-color: var(--ok-line);
+}
+.note-time {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--faint);
+}
+.note-text {
+  font-size: var(--text-sm);
+}

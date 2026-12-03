@@ -79,6 +79,23 @@ async function countActiveBySlot(slotId) {
   return rows[0].count;
 }
 
+// Lịch đang hoạt động của bệnh nhân trùng giờ với khung giờ cho trước (BR-02, WL-BR-04).
+async function countOverlappingActive(client, { patientId, date, startTime, endTime, excludeSlotId }) {
+  const result = await client.query(
+    `select count(*)::int as count
+     from appointments a
+     join slots s on s.id = a.slot_id
+     where a.patient_id = $1
+       and a.status in ('booked', 'confirmed')
+       and s.date = $2::date
+       and s.start_time < $4::time
+       and s.end_time > $3::time
+       and s.id <> $5`,
+    [patientId, date, startTime, endTime, excludeSlotId],
+  );
+  return result.rows[0].count;
+}
+
 async function confirmBooked(id) {
   const rows = await query(
     "update appointments set status = 'confirmed' where id = $1 and status = 'booked' returning id",
@@ -96,5 +113,6 @@ module.exports = {
   findForUpdate,
   updateStatus,
   countActiveBySlot,
+  countOverlappingActive,
   confirmBooked,
 };

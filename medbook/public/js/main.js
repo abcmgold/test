@@ -11,6 +11,8 @@ import {
 import {
   loadDoctors,
   loadMyAppointments,
+  loadMyOffers,
+  loadPatientNotifications,
   loadSlots,
   loadSpecializations,
 } from "./views/patient.js";
@@ -20,6 +22,14 @@ import {
   renderSlotDoctorOptions,
   loadStaffAppointments,
 } from "./views/staff.js";
+import {
+  addWaitlistEntry,
+  loadStaffNotifications,
+  loadStaffOffers,
+  loadWaitlist,
+  renderWaitlistDoctorOptions,
+  renderWaitlistForm,
+} from "./views/waitlist.js";
 
 /* ─────────────────────────────  Giao diện sáng / tối  ───────────────────────────── */
 
@@ -48,11 +58,13 @@ const NAV = {
     ["patientView", "Tổng quan"],
     ["doctorList", "Tìm bác sĩ"],
     ["myAppointments", "Lịch của tôi"],
+    ["myOffers", "Đề xuất"],
   ],
   staff: [
     ["staffView", "Tổng quan"],
     ["staffAppointments", "Lịch hẹn"],
     ["manageSlots", "Lịch làm việc"],
+    ["waitlistEntries", "Danh sách chờ"],
   ],
 };
 
@@ -88,9 +100,15 @@ function renderUserShell() {
 async function loadAll() {
   el("apiStatus").textContent = "Đang đồng bộ";
   if (state.user.role === "patient") {
-    await Promise.all([loadDoctors(), loadMyAppointments()]);
+    await Promise.all([loadDoctors(), loadMyAppointments(), loadMyOffers(), loadPatientNotifications()]);
   } else {
-    await Promise.all([loadStaffAppointments(), loadManageSlots()]);
+    await Promise.all([
+      loadStaffAppointments(),
+      loadManageSlots(),
+      loadWaitlist(),
+      loadStaffOffers(),
+      loadStaffNotifications(),
+    ]);
   }
   el("apiStatus").textContent = "Đã kết nối";
 }
@@ -103,7 +121,24 @@ async function loadAfterLogin() {
   await loadSpecializations();
   await loadDoctors();
   renderSlotDoctorOptions();
+  if (state.user.role === "staff") renderWaitlistForm();
   await loadAll();
+}
+
+/* Danh sách chờ: thông báo và đề xuất tự cập nhật mỗi 30 giây (research.md R5). */
+const POLL_MS = 30000;
+
+async function poll() {
+  if (!state.user) return;
+  try {
+    if (state.user.role === "patient") {
+      await Promise.all([loadMyOffers(), loadPatientNotifications()]);
+    } else {
+      await Promise.all([loadStaffOffers(), loadStaffNotifications(), loadManageSlots()]);
+    }
+  } catch {
+    // Lỗi mạng tạm thời: bỏ qua, lượt sau thử lại.
+  }
 }
 
 /* Mọi handler đều đi qua đây để lỗi API hiện thành toast thay vì im lặng. */
@@ -136,6 +171,12 @@ function bindEvents() {
   el("refreshManageSlots").addEventListener("click", guard(loadManageSlots));
   el("slotForm").addEventListener("submit", guard(createSlot));
 
+  el("refreshMyOffers").addEventListener("click", guard(loadMyOffers));
+  el("waitlistForm").addEventListener("submit", guard(addWaitlistEntry));
+  el("waitlistSpecialization").addEventListener("change", renderWaitlistDoctorOptions);
+  el("waitlistFilter").addEventListener("change", guard(loadWaitlist));
+  el("offerStatusFilter").addEventListener("change", guard(loadStaffOffers));
+
   window.addEventListener("medbook:reload", guard(loadAll));
 }
 
@@ -148,6 +189,7 @@ async function boot() {
 
     await loadUsers();
     bindEvents();
+    window.setInterval(poll, POLL_MS);
 
     if (await restoreSession()) {
       await loadAfterLogin();

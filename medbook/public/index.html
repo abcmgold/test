@@ -198,6 +198,30 @@
             </header>
             <div id="myAppointments" class="rail-wrap"></div>
           </section>
+
+          <!-- Danh sách chờ: đề xuất khung giờ và thông báo (US-01, US-02) -->
+          <div class="cols">
+            <section class="panel panel--rail">
+              <header class="panel-head">
+                <div>
+                  <h2>Đề xuất khung giờ</h2>
+                  <p>Khung giờ trống được giữ riêng cho bạn trong thời gian có hạn.</p>
+                </div>
+                <button id="refreshMyOffers" class="btn btn--quiet" type="button">Tải lại</button>
+              </header>
+              <div id="myOffers" class="rail-wrap"></div>
+            </section>
+
+            <section class="panel">
+              <header class="panel-head">
+                <div>
+                  <h2>Thông báo</h2>
+                  <p>Tự cập nhật mỗi 30 giây.</p>
+                </div>
+              </header>
+              <ul id="patientNotifications" class="notes"></ul>
+            </section>
+          </div>
         </section>
 
         <!-- ───────────  NHÂN VIÊN  ─────────── -->
@@ -255,6 +279,81 @@
               </form>
 
               <div id="manageSlots" class="rail-wrap"></div>
+            </section>
+          </div>
+
+          <!-- Danh sách chờ (US-05, US-09, FR-002) -->
+          <div class="cols">
+            <section class="panel panel--rail">
+              <header class="panel-head">
+                <div>
+                  <h2>Danh sách chờ</h2>
+                  <p>Thứ tự xét: mức ưu tiên → thời gian đăng ký.</p>
+                </div>
+                <div class="controls controls--tight">
+                  <select id="waitlistFilter" aria-label="Lọc chuyên khoa"></select>
+                </div>
+              </header>
+
+              <form id="waitlistForm" class="newslot">
+                <label class="field">
+                  <span class="field-label">Bệnh nhân</span>
+                  <select id="waitlistPatient"></select>
+                </label>
+                <div class="newslot-times">
+                  <label class="field">
+                    <span class="field-label">Chuyên khoa</span>
+                    <select id="waitlistSpecialization"></select>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Bác sĩ (tùy chọn)</span>
+                    <select id="waitlistDoctor"></select>
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Mức ưu tiên</span>
+                    <select id="waitlistPriority">
+                      <option value="urgent">Khẩn cấp</option>
+                      <option value="high">Cao</option>
+                      <option value="normal" selected>Thường</option>
+                    </select>
+                  </label>
+                </div>
+                <label class="field">
+                  <span class="field-label">Ghi chú (lý do mức ưu tiên)</span>
+                  <input id="waitlistNote" type="text" maxlength="500" />
+                </label>
+                <button type="submit" class="btn btn--primary btn--block">Thêm vào danh sách chờ</button>
+              </form>
+
+              <div id="waitlistEntries" class="rail-wrap"></div>
+            </section>
+
+            <section class="panel panel--rail">
+              <header class="panel-head">
+                <div>
+                  <h2>Đề xuất</h2>
+                  <p>Theo dõi kết quả điều phối tự động.</p>
+                </div>
+                <div class="controls controls--tight">
+                  <select id="offerStatusFilter" aria-label="Lọc trạng thái">
+                    <option value="">Tất cả</option>
+                    <option value="pending" selected>Chờ phản hồi</option>
+                    <option value="accepted">Đã nhận</option>
+                    <option value="declined">Đã từ chối</option>
+                    <option value="expired">Hết hạn</option>
+                    <option value="cancelled">Đã hủy</option>
+                  </select>
+                </div>
+              </header>
+              <div id="staffOffers" class="rail-wrap"></div>
+
+              <header class="panel-head">
+                <div>
+                  <h2>Thông báo</h2>
+                  <p>Khung giờ được lấp hoặc không có ai nhận. Tự cập nhật mỗi 30 giây.</p>
+                </div>
+              </header>
+              <ul id="staffNotifications" class="notes"></ul>
             </section>
           </div>
         </section>

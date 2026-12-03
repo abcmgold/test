@@ -1,6 +1,7 @@
 const { getClient } = require("../db/pool");
 const appointmentRepository = require("../repositories/appointmentRepository");
 const slotRepository = require("../repositories/slotRepository");
+const slotEventRepository = require("../repositories/slotEventRepository");
 const { toInt, required } = require("../utils/validate");
 const { httpError } = require("../errors");
 
@@ -68,6 +69,8 @@ async function cancelAppointment({ appointmentId, user }) {
 
     await appointmentRepository.updateStatus(client, id, "cancelled");
     await slotRepository.updateStatus(client, appointment.slot_id, "available");
+    // Danh sách chờ: ghi sự kiện giải phóng slot trong cùng giao dịch (WL-BR-02, research.md R4).
+    await slotEventRepository.insert(client, { slotId: appointment.slot_id, reason: "cancelled" });
     await client.query("commit");
   } catch (error) {
     await client.query("rollback");

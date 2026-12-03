@@ -1,6 +1,6 @@
 import { state, labels } from "../state.js";
 import { api, el, escapeHtml, toast, updateMetric } from "../api.js";
-import { appointmentChip, onClick, renderRail, slotChip } from "../ui.js";
+import { appointmentChip, onClick, renderRail, shortDateTime, slotChip } from "../ui.js";
 
 export function renderSlotDoctorOptions() {
   el("slotDoctor").innerHTML = state.doctors.length
@@ -77,7 +77,11 @@ export async function loadManageSlots() {
   if (state.user.role !== "staff") return;
 
   const date = el("staffDate").value;
-  const slots = await api(`/api/slots${date ? `?date=${encodeURIComponent(date)}` : ""}`);
+  const [slots, pendingOffers] = await Promise.all([
+    api(`/api/slots${date ? `?date=${encodeURIComponent(date)}` : ""}`),
+    api("/api/offers?status=pending"),
+  ]);
+  const offerBySlot = new Map(pendingOffers.map((offer) => [offer.slotId, offer]));
   updateMetric(
     "availableSlotMetric",
     slots.filter((slot) => slot.status === "available").length,
@@ -86,25 +90,33 @@ export async function loadManageSlots() {
   const list = el("manageSlots");
   renderRail(list, slots, {
     emptyText: "Chưa có khung giờ nào cho ngày này. Thêm một khung giờ ở trên.",
-    row: (slot) => ({
-      state: slot.status === "available" ? "is-open" : "is-taken",
-      body: `
-        <span class="rail-main">
-          <span class="rail-title">${escapeHtml(slot.doctorName)}</span>
-          <span class="rail-meta">Phòng ${escapeHtml(slot.room)} · ${escapeHtml(slot.specialization)}</span>
-        </span>
-        <span class="rail-actions">
-          ${slotChip(slot.status)}
-          <button
-            class="btn btn--quiet btn--sm"
-            data-toggle-slot="${escapeHtml(slot.id)}"
-            data-status="${slot.status === "available" ? "booked" : "available"}"
-          >
-            ${slot.status === "available" ? "Chặn giờ" : "Mở lại"}
-          </button>
-        </span>
-      `,
-    }),
+    row: (slot) => {
+      // Slot đang giữ cho đề xuất: chỉ cho chặn giờ, không cho mở lại (WL-BR-07, WL-BR-11).
+      const offer = offerBySlot.get(slot.id);
+      const nextStatus = slot.status === "available" || slot.status === "held" ? "booked" : "available";
+      return {
+        state: slot.status === "available" ? "is-open" : slot.status === "held" ? "is-pending" : "is-taken",
+        body: `
+          <span class="rail-main">
+            <span class="rail-title">${escapeHtml(slot.doctorName)}</span>
+            <span class="rail-meta">
+              Phòng ${escapeHtml(slot.room)} · ${escapeHtml(slot.specialization)}
+              ${offer ? ` · giữ cho ${escapeHtml(offer.patientName)} đến ${escapeHtml(shortDateTime(offer.expiresAt))}` : ""}
+            </span>
+          </span>
+          <span class="rail-actions">
+            ${slotChip(slot.status)}
+            <button
+              class="btn btn--quiet btn--sm"
+              data-toggle-slot="${escapeHtml(slot.id)}"
+              data-status="${nextStatus}"
+            >
+              ${nextStatus === "booked" ? "Chặn giờ" : "Mở lại"}
+            </button>
+          </span>
+        `,
+      };
+    },
   });
 
   onClick(list, "[data-toggle-slot]", (button) =>

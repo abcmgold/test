@@ -3,9 +3,14 @@ import { api, el, escapeHtml, toast, updateMetric } from "../api.js";
 import {
   appointmentChip,
   empty,
+  minutesLeft,
   monogram,
+  offerChip,
+  offerRowState,
   onClick,
+  renderNotifications,
   renderRail,
+  shortDateTime,
 } from "../ui.js";
 
 export async function loadSpecializations() {
@@ -148,4 +153,60 @@ export async function cancelAppointment(id) {
   await api(`/api/appointments/${id}/cancel`, { method: "POST", body: "{}" });
   toast("Đã hủy lịch hẹn");
   window.dispatchEvent(new CustomEvent("medbook:reload"));
+}
+
+/* ─────────────  Danh sách chờ: đề xuất của tôi (US-02) và thông báo (US-01)  ───────────── */
+
+export async function loadMyOffers() {
+  if (state.user.role !== "patient") return;
+
+  const offers = await api("/api/my-offers");
+  const list = el("myOffers");
+  renderRail(list, offers, {
+    emptyText: "Chưa có đề xuất nào. Khi có khung giờ trống phù hợp, đề xuất sẽ hiện ở đây.",
+    row: (offer) => ({
+      state: offerRowState(offer.status),
+      body: `
+        <span class="rail-main">
+          <span class="rail-title">${escapeHtml(offer.doctorName)}</span>
+          <span class="rail-meta">
+            ${escapeHtml(offer.specialization)} · Phòng ${escapeHtml(offer.room)}
+            ${
+              offer.status === "pending"
+                ? ` · còn <b>${escapeHtml(minutesLeft(offer.expiresAt))} phút</b> (đến ${escapeHtml(shortDateTime(offer.expiresAt))})`
+                : ""
+            }
+          </span>
+        </span>
+        <span class="rail-actions">
+          ${offerChip(offer.status)}
+          ${
+            offer.status === "pending"
+              ? `<button class="btn btn--primary btn--sm" data-accept-offer="${escapeHtml(offer.id)}">Chấp nhận</button>
+                 <button class="btn btn--quiet btn--sm" data-decline-offer="${escapeHtml(offer.id)}">Từ chối</button>`
+              : ""
+          }
+        </span>
+      `,
+    }),
+  });
+
+  onClick(list, "[data-accept-offer]", (button) => respondOffer(Number(button.dataset.acceptOffer), "accept"));
+  onClick(list, "[data-decline-offer]", (button) => respondOffer(Number(button.dataset.declineOffer), "decline"));
+}
+
+export async function respondOffer(offerId, action) {
+  const body = action === "accept" ? { type: el("appointmentType").value } : {};
+  try {
+    await api(`/api/offers/${offerId}/${action}`, { method: "POST", body: JSON.stringify(body) });
+    toast(action === "accept" ? "Đã nhận khung giờ, chờ nhân viên xác nhận" : "Đã từ chối đề xuất");
+  } finally {
+    // Kể cả khi bị từ chối (hết hạn, trùng giờ…) vẫn tải lại để thấy trạng thái mới.
+    await Promise.all([loadMyOffers(), loadMyAppointments(), loadPatientNotifications()]);
+  }
+}
+
+export async function loadPatientNotifications() {
+  if (state.user?.role !== "patient") return;
+  renderNotifications(el("patientNotifications"), await api("/api/notifications"));
 }

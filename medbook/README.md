@@ -226,6 +226,35 @@ Trừ 3 endpoint công khai đầu tiên, tất cả đều cần header `X-Demo
 | `POST` | `/api/appointments/:id/confirm` | staff | Xác nhận lịch |
 | `POST` | `/api/appointments/:id/cancel` | patient, staff | Hủy lịch |
 
+### Danh sách chờ (feature `001-waiting-list`)
+
+Đặc tả: [`specs/001-waiting-list/`](./specs/001-waiting-list/). Phạm vi bản này: các User Story **Must**.
+
+| Method | Path | Vai trò | Mô tả |
+| --- | --- | --- | --- |
+| `POST` | `/api/waitlist` | staff | Thêm mục chờ `{ patientId, specializationId, doctorId?, priority: urgent\|high\|normal, note? }` |
+| `GET` | `/api/waitlist?specializationId=&status=` | staff | Danh sách chờ theo thứ tự xét (mặc định `status=waiting`, `all` để xem hết) |
+| `POST` | `/api/waitlist/:id/remove` | staff | Gỡ mục chờ; đề xuất đang chờ (nếu có) bị hủy |
+| `GET` | `/api/my-offers` | patient | Đề xuất khung giờ của tôi |
+| `POST` | `/api/offers/:id/accept` | patient | Chấp nhận đề xuất `{ type? }` → tạo lịch hẹn `booked` |
+| `POST` | `/api/offers/:id/decline` | patient | Từ chối; hệ thống mời người kế tiếp ngay |
+| `GET` | `/api/offers?status=` | staff | Đề xuất theo trạng thái |
+| `GET` | `/api/notifications?since=` | đã đăng nhập | Thông báo trong ứng dụng |
+
+Thay đổi hành vi endpoint cũ (FR-019): `GET /api/slots` có thể trả `status: "held"`; `PUT /api/slots/:id` trả 409
+"Khung giờ đang giữ cho đề xuất" khi mở lại slot đang giữ.
+
+**Offer Engine** (`src/workers/offerEngine.js`) chạy trong cùng tiến trình, quét mỗi `OFFER_ENGINE_INTERVAL_MS`:
+xử lý đề xuất quá hạn, rồi các sự kiện giải phóng slot (hủy lịch, mở lại, thêm slot) theo thứ tự phát sinh.
+Với chu kỳ mặc định 10 giây, đề xuất được tạo trong ≤ 1 phút (SC-001) và đề xuất quá hạn được xử lý trong
+≤ 60 giây (SC-005). Test gọi `offerEngine.tick()` trực tiếp, không chờ timer.
+
+| Biến môi trường | Mặc định | Ý nghĩa |
+| --- | --- | --- |
+| `OFFER_TTL_MINUTES` | 15 | Hạn phản hồi đề xuất (WL-BR-06) |
+| `OFFER_MIN_LEAD_MINUTES` | 30 | Không đề xuất khung giờ bắt đầu sau ít hơn số phút này (WL-BR-10) |
+| `OFFER_ENGINE_INTERVAL_MS` | 10000 | Chu kỳ vòng quét |
+
 ### Ví dụ gọi bằng curl
 
 ```bash

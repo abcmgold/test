@@ -26,7 +26,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | AC-06.7 | US-06 | Exception Flow | S1 đang "held" cho đề xuất của Bình | Medical Staff mở lại S1 ("available") | Từ chối 409 "Khung giờ đang giữ cho đề xuất"; đề xuất của Bình giữ nguyên | WL-BR-07 |
 | AC-06.8 | US-06 | Exception Flow | S1 09:00 đang "held" cho đề xuất của Bình | Medical Staff đổi giờ S1 sang 10:00 | Đề xuất của Bình bị hủy (lý do điều chỉnh khung giờ), Bình được thông báo; S1 trở về "available" và được xác định lại ứng viên với giờ mới | WL-BR-11 |
-| AC-05.1 | US-05 | Happy Flow | Bình chưa có mục chờ Tim mạch | Medical Staff thêm Bình vào Tim mạch, mức Khẩn cấp | Mục chờ "waiting" được tạo, ghi thời gian đăng ký và người tạo; Bình thấy mục chờ của mình nhưng không thấy mức ưu tiên | WL-BR-01, WL-BR-13 |
+| AC-05.1 | US-05 | Happy Flow | Bình chưa có mục chờ Tim mạch | Medical Staff thêm Bình vào Tim mạch, mức Khẩn cấp | Mục chờ "waiting" được tạo, ghi thời gian đăng ký và người tạo *(vế "Bình xem mục chờ của mình" thuộc US-03 — Could, phase sau; sửa sau /speckit-analyze I2)* | WL-BR-01 |
 | AC-05.2 | US-05 | Alternative Flow | BS Hùng thuộc Tim mạch | Medical Staff thêm Bình vào Tim mạch, chỉ định BS Hùng | Mục chờ lưu bác sĩ chỉ định; Bình chỉ được xét cho khung giờ của BS Hùng | WL-BR-01, WL-BR-03 |
 | AC-05.3 | US-05 | Exception Flow | Bình đang có mục "waiting" ở Tim mạch | Medical Staff thêm Bình vào Tim mạch lần nữa | Từ chối 409; không tạo mục mới | WL-BR-01 |
 | AC-05.4 | US-05 | Invalid Data | BS Hùng không thuộc Da liễu, hoặc mức ưu tiên ngoài Khẩn cấp / Cao / Thường | Medical Staff lưu mục chờ | Từ chối 400; không tạo mục chờ | WL-BR-01 |
